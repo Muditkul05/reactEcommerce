@@ -1,4 +1,6 @@
 import { useState } from 'react'
+import { Link } from 'react-router-dom';
+import './register.css';
 function Register () {
     const [name , setName] = useState('');
     const [password , setPassword] = useState('');
@@ -66,10 +68,17 @@ return(
                     required/>
                 </td>
             </tr>
+            
             <tr>
                 <td>
                     <button type='submit'>Sign Up</button>
                 </td>
+            </tr>
+            <tr>
+               <td> <p>Already have a Account?</p></td>
+                <td><Link to={'/login'}>
+                Login
+                </Link></td>
             </tr>
             </table>
         </form>

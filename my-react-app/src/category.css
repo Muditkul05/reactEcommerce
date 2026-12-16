@@ -10,10 +10,20 @@
 
 .shoes, .electronics, .clothes, .grocery {
     background-color: white;
-    min-height: 200px;
+    min-height: 100px;
     border-radius: 1em;
     padding: 1em; 
     display: flex;
     flex-direction: column;
     justify-content: space-between; 
+    
+}
+img{
+    overflow: block;
+    display: block;
+}
+.shoeimg, .cloimg, .elecimg, .groimg{
+    overflow: hidden;
+    display: block;
+    width: 100%;
 }

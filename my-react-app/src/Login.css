@@ -1,18 +1,87 @@
-.Login-table{
-   margin-top: 100px; 
-   border: 2px ;
-   border-collapse: collapse; 
-   color: aliceblue;
-   background-color: black;
-   border-radius: 10px;
-   
+/* Center the form directly on the page */
+form:has(.Login-table) {
+    width: 100%;
+    max-width: 400px;
+    margin: 48px auto;
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 24px 22px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    box-sizing: border-box;
 }
-.Login-button{
-   margin: 20px;
-   margin-left: 70px;
-   height: 25px;
-   border-radius: 5px;
+
+.error-message {
+    margin-bottom: 14px;
+    padding: 10px 12px;
+    background-color: #fee2e2;
+    color: #991b1b;
+    border: 1px solid #fca5a5;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: center;
 }
-input{
-   margin-right: 20px;
+
+table.Login-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table.Login-table td {
+    padding: 8px 4px;
+    vertical-align: middle;
+    color: #1e293b;
+    font-size: 0.95rem;
+}
+
+table.Login-table td:first-child {
+    width: 90px;
+    font-weight: 600;
+    color: #334155;
+    white-space: nowrap;
+    padding-right: 10px;
+}
+
+table.Login-table input.text-Uname,
+table.Login-table input.text-pass {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    color: #0f172a;
+    background: #ffffff;
+    box-sizing: border-box;
+    outline: none;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+table.Login-table input.text-Uname:focus,
+table.Login-table input.text-pass:focus {
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+}
+
+.Login-button {
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px 16px;
+    background-color: #2563eb;
+    color: #ffffff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.Login-button:hover:not(:disabled) {
+    background-color: #1d4ed8;
+}
+
+.Login-button:disabled {
+    background-color: #93c5fd;
+    cursor: not-allowed;
 }

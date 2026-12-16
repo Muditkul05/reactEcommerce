@@ -5,9 +5,9 @@ import jwt from 'jsonwebtoken';
 
 const userRouter = Express.Router()
 
+
 userRouter.post("/register",async (req,res)=>{
     const {name , email ,password} = req.body;
-    console.log('Data received',req.body);
     try{
         const hashedPassword = await bcrypt.hash(password,10);
         const query = 'INSERT INTO users (name , email , password_hash) VALUES (? , ? , ?)';
@@ -20,7 +20,6 @@ userRouter.post("/register",async (req,res)=>{
 });
 userRouter.post('/login', async(req,res)=>{
     const {email , password} = req.body;
-    console.log('Data received', req.body);
     try{
         const query = 'SELECT * FROM users WHERE email = ?';
         const [rows] = await db.query(query,[email]);
@@ -36,16 +35,12 @@ userRouter.post('/login', async(req,res)=>{
         const token = jwt.sign(
             {userID: user.id},
             'chess',
-            {expiresIn: '1h'}
+            {expiresIn: '24h'}
         );
         res.status(200).json({
             message: 'Login successful',
             token,
-            user:{
-                id: user.id,
-                name: user.name,
-                email: user.email
-            }
+            role : user.role,
         });
 
     }catch (error) {
@@ -53,6 +48,5 @@ userRouter.post('/login', async(req,res)=>{
         res.status(500).json({ message: 'Server error during login' });
     }
 })
-
 
 export default userRouter

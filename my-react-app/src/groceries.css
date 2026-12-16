@@ -1,0 +1,85 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.shoe-container {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+/* 2 cards per row on tablet */
+@media (max-width: 900px) {
+  .shoe-container {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* 1 card per row on mobile */
+@media (max-width: 560px) {
+  .shoe-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Each direct child div inside .shoe-container acts as a card */
+.shoe-container > div {
+  display: flex;
+  flex-direction: column;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 14px;
+  min-width: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+.shoe {
+  width: 70%;
+  height: 220px;
+  object-fit: cover;
+  border-radius: 8px;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.shoe-container > div h3 {
+  margin: 0 0 6px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #1f2937;
+  overflow-wrap: anywhere;
+}
+
+/* Optional: style specific h3 lines if you want */
+.shoe-container > div h3:first-of-type {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid #f3f4f6;
+}
+
+.card-actions img {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.card-actions img:hover {
+  transform: scale(1.1);
+}

@@ -1,22 +1,17 @@
 .carousel {
   position: relative;
-  width: 55%;
-  max-width: 1200px; /* Or whatever width fits your homepage layout */
-  height: 400px;     /* Set a fixed height for all banners */
-  margin: 0 auto;
-  overflow: hidden;
-  border-radius: 8px; /* Optional rounded corners */
+  width: 100%;          /* Or match your grid width, e.g., max-width: 1400px; margin: 0 auto; */
+  height: 400px;        /* Adjust between 300px and 420px for desktop */
+  overflow: visible;
+  background-color: #d8c7a8; /* Fallback while image loads */
 }
 
-/* The actual banner image */
-.carousel-image {
+.carousel img {
   width: 100%;
   height: 100%;
-  object-fit: contain; /* Magic property: scales image to crop nicely without stretching */
-  object-position: center; /* Keeps the focus in the center of the banner */
+  object-fit: block;    /* Fills the entire banner box cleanly without squishing */
   display: block;
 }
-
 /* Simple overlay button styling */
 .carousel-buttons {
   position: absolute;

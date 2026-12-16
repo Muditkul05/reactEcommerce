@@ -1,22 +1,31 @@
 import './category.css';
+import { Link } from 'react-router-dom';
 function Category () {
     return(
         <div className="products-container">
             <div className="shoes">
-                <img src="" alt="" srcset="" className=''/>
+            <Link to={'/shoes'}>
+            <img src="/sneakerscategory.png" className='shoeimg'/>
                 <h4>Shoes</h4>
+            </Link>
             </div>
             <div className='electronics'>
-                <img src="" alt="" srcset="" className=''/>
+                <Link to={'/electronics'}>
+                <img src="/eleccategory.png"  className='elecimg'/>
                 <h4>Electronics</h4>
+                </Link>
             </div>
             <div className='grocery'>
-                <img src="" alt="" srcset="" className=''/>
+                <Link to={'/groceries'}>
+                <img src="/grocerycategory.png" className='groimg'/>
                 <h4>Groceries</h4>
+                </Link>
             </div>
             <div className='clothes'>
-                <img src="" alt="" srcset="" className=''/>
+                <Link to={'/clothes'}>
+                <img src="/clothescategory.png"  className='cloimg'/>
                 <h4>Clothes</h4>
+                </Link>
             </div>
         </div>
     )

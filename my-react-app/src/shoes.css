@@ -1,32 +1,128 @@
-.shoe-container{
-    display: flexbox;
+/* Container holding the entire product grid */
+.shoe-container {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+    padding: 32px 24px;
     width: 100%;
-    background-color: beige;
-    max-width: 1080px;
     margin: 0 auto;
-    padding: 20px;
+    background-color: #f8f9fa;
+    min-height: 100vh;
+    box-sizing: border-box;
 }
-.image {
-    width: 100px;     
-    height: 100px;     
-    object-fit: cover; 
+
+@media (max-width: 900px) {
+    .shoe-container {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 560px) {
+    .shoe-container {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+/* Individual Product Card */
+.shoe {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 16px;
+    box-sizing: border-box;
+    min-width: 0;
+}
+
+/* Hover effect to make cards pop slightly */
+.shoe:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* Product Image styling */
+.shoe .image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
     border-radius: 8px;
+    background-color: #eaeaea;
+    display: block;
 }
-table {
-  width: 100%;
-  border-collapse: collapse; 
-  border: 10px solid ; 
-  border-radius: 8px;
-  overflow: hidden; 
-  background-color: beige;
+
+/* Product Name (1st h3) */
+.shoe h3:nth-of-type(1) {
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: #212529;
+    margin: 16px 0 8px 0;
 }
-tr {
-  border-bottom: 1px solid #e0e0e0;
+
+/* Product Description (2nd h3) */
+.shoe h3:nth-of-type(2) {
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: #6c757d;
+    margin: 0 0 8px 0;
+    line-height: 1.4;
 }
-tr:last-child {
-  border-bottom: none;
+
+/* Price Tag (3rd h3) */
+.shoe h3:nth-of-type(3) {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #2b8a3e;
+    margin: 0 0 12px 0;
 }
-td {
-  padding: 16px;
-  vertical-align: middle;
+
+/* Stock Layout (4th and 5th h3 elements) */
+.shoe h3:nth-of-type(4),
+.shoe h3:nth-of-type(5) {
+    display: inline-block;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #495057;
+    margin: 0 0 14px 0;
+}
+
+.shoe h3:nth-of-type(4) {
+    margin-right: 4px;
+    color: #868e96;
+}
+
+/* Container holding the action icons side by side */
+.card-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #f1f3f5;
+    box-sizing: border-box;
+}
+
+/* Action Icons Styling */
+.card-actions img {
+    box-sizing: border-box;
+    width: 60px;
+    height: 60px;
+    padding: 9px;
+    object-fit: contain;
+    cursor: pointer;
+    background-color: #f1f3f5;
+    border-radius: 50%;
+    display: block;
+    transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.card-actions img:hover {
+    background-color: #e9ecef;
+    transform: scale(1.08);
 }
