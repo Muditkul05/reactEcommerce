@@ -9,6 +9,7 @@ lerna-debug.log*
 
 my-react-app/node_modules
 my-backend/node_modules
+my-backend/.env
 dist
 dist-ssr
 *.local

@@ -32,9 +32,14 @@ userRouter.post('/login', async(req,res)=>{
         if (!isPasswordValid) {
             return res.status(401).json({ message: 'Invalid Email or Password' });
         }
+        const secret = process.env.JWT_SECRET;
+        if (!secret) {
+            console.error('JWT_SECRET is not set in .env');
+            return res.status(500).json({ message: 'Server configuration error' });
+        }
         const token = jwt.sign(
             {userID: user.id},
-            'chess',
+            secret,
             {expiresIn: '24h'}
         );
         res.status(200).json({

@@ -68,7 +68,7 @@ productsRouter.post('/cart', async (req, res) => {
         const token = tokenAuth.split(' ')[1];
         let decoded;
         try {
-            decoded = jwt.verify(token, 'chess');
+            decoded = jwt.verify(token, secret);
         } catch (err) {
             return res.status(401).json({ message: 'Invalid token' })
         }
@@ -156,8 +156,9 @@ productsRouter.get('/orders', async (req, res) => {
         }
         const token = tokenAuth.split(' ')[1];
         let decoded;
+        const secret = process.env.JWT_SECRET
         try {
-            decoded = jwt.verify(token, 'chess');
+            decoded = jwt.verify(token, secret);
         } catch (err) {
             return res.status(401).json({ message: 'Invalid token' })
         }
@@ -170,8 +171,7 @@ productsRouter.get('/orders', async (req, res) => {
                 products.name,
                 products.description,
                 products.price,
-                products.image_url,
-                
+                products.image_url
             FROM orders
             JOIN products ON orders.product_id = products.id
             WHERE orders.user_id = ?`;
@@ -191,8 +191,9 @@ productsRouter.post('/orders', async (req, res) => {
         }
         const token = tokenAuth.split(' ')[1];
         let decoded;
+        const secret = process.env.JWT_SECRET
         try {
-            decoded = jwt.verify(token, 'chess');
+            decoded = jwt.verify(token, secret);
         } catch (err) {
             return res.status(401).json({ message: 'Invalid token' })
         }
@@ -226,8 +227,9 @@ productsRouter.get('/cart', async (req, res) => {
         }
         const token = tokenAuth.split(' ')[1];
         let decoded;
+        const secret = process.env.JWT_SECRET
         try {
-            decoded = jwt.verify(token, 'chess');
+            decoded = jwt.verify(token, secret);
         } catch (err) {
             return res.status(401).json({ message: 'Invalid token' })
         }
